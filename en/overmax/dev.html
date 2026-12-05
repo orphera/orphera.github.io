@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-RC3RG31MF3"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+
+    gtag('config', 'G-RC3RG31MF3');
+  </script>
+
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Overmax for Developers - Game Screen Recognition Lessons and Ground Truth</title>
+  
+  <meta name="description" content="Lessons, a ground-truth label format, and reusable crates from Overmax for people building game screen readers.">
+  <meta name="theme-color" content="#0d1117">
+  <link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+
+  <!-- Open Graph / Discord / SNS -->
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Orphera / Overmax">
+  <meta property="og:url" content="https://orphera.github.io/en/overmax/dev.html">
+  <meta property="og:title" content="Overmax for Developers - Game Screen Recognition Lessons and Ground Truth">
+  <meta property="og:description" content="Lessons, a ground-truth label format, and reusable crates from Overmax for people building game screen readers.">
+  <meta property="og:image" content="https://orphera.github.io/overmax/assets/images/overmax-icon.png">
+  <meta property="og:image:width" content="512">
+  <meta property="og:image:height" content="512">
+  
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Overmax for Developers - Game Screen Recognition Lessons and Ground Truth">
+  <meta name="twitter:description" content="Lessons, a ground-truth label format, and reusable crates from Overmax for people building game screen readers.">
+  <meta name="twitter:image" content="https://orphera.github.io/overmax/assets/images/overmax-icon.png">
+
+  <!-- Alternate Language Links / SEO -->
+  <link rel="canonical" href="https://orphera.github.io/en/overmax/dev.html">
+  <link rel="alternate" hreflang="ko" href="https://orphera.github.io/overmax/dev.html">
+  <link rel="alternate" hreflang="en" href="https://orphera.github.io/en/overmax/dev.html">
+  <link rel="alternate" hreflang="ja" href="https://orphera.github.io/ja/overmax/dev.html">
+  <link rel="alternate" hreflang="x-default" href="https://orphera.github.io/overmax/dev.html">
+
+  <!-- Pretendard Font -->
+  <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+  <link rel="stylesheet" href="../../styles.css">
+</head>
+<body>
+
+  <!-- Header -->
+  <header class="header">
+    <div class="container header-inner">
+      <div class="header-brand">
+        <a href="../" class="header-back">
+          ← Orphera
+        </a>
+        <span class="header-divider">|</span>
+        <a href="./" class="logo">
+          <span>Overmax</span>
+        </a>
+      </div>
+
+      <nav class="nav">
+        <a href="./" class="nav-link">About</a>
+        <a href="guide.html" class="nav-link nav-link-desktop">User Guide</a>
+        <a href="#lessons" class="nav-link nav-link-desktop">Lessons</a>
+        <a href="#groundtruth" class="nav-link nav-link-desktop">Ground Truth</a>
+        <a href="#crates" class="nav-link nav-link-tablet">Crates</a>
+        <a href="./#download" class="btn btn-primary btn-download-desktop" style="padding: 5px 12px; font-size: 0.82rem; white-space: nowrap;">
+          Download
+        </a>
+        <details class="lang-dropdown" aria-label="Language selector">
+          <summary class="lang-dropdown-btn" title="Language">
+            <span class="lang-globe">🌐</span>
+            <span class="lang-caret">▾</span>
+          </summary>
+          <div class="lang-dropdown-menu">
+            <a href="../../overmax/dev.html" class="lang-dropdown-item">
+              <span class="lang-flag">🇰🇷</span>
+              <span class="lang-name">한국어</span>
+            </a>
+            <a href="./dev.html" class="lang-dropdown-item active" aria-current="page">
+              <span class="lang-flag">🇺🇸</span>
+              <span class="lang-name">English</span>
+              <span class="lang-check">✓</span>
+            </a>
+            <a href="../../ja/overmax/dev.html" class="lang-dropdown-item">
+              <span class="lang-flag">🇯🇵</span>
+              <span class="lang-name">日本語</span>
+            </a>
+          </div>
+        </details>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container" style="padding-top: 30px; padding-bottom: 60px;">
+
+    <div class="guide-header">
+      <div style="display: flex; align-items: center; gap: 8px; margin-bottom: 12px; flex-wrap: wrap;">
+        <span class="badge badge-rust">For Developers</span>
+        <span class="badge" style="color: var(--accent-blue); border-color: rgba(88, 166, 255, 0.4);">Rust · Open Source</span>
+      </div>
+      <h1 class="guide-title">If You Are Building a Game Screen Reader</h1>
+      <p class="guide-desc">
+        The traps Overmax ran into while reading DJMAX RESPECT V screens, a ground-truth format for verifying readers, and crates you can reuse in other projects.
+        Whether you write the code yourself or with AI, the goal is to keep you from walking into the same dead ends.
+      </p>
+    </div>
+
+    <div class="guide-toc">
+      <div class="guide-toc-title">Contents</div>
+      <ul class="guide-toc-list">
+        <li><a href="#why" class="guide-toc-link"><span class="guide-toc-num">01</span> Why this page exists</a></li>
+        <li><a href="#lessons" class="guide-toc-link"><span class="guide-toc-num">02</span> Lessons from screen recognition</a></li>
+        <li><a href="#groundtruth" class="guide-toc-link"><span class="guide-toc-num">03</span> Ground-truth format and tools</a></li>
+        <li><a href="#crates" class="guide-toc-link"><span class="guide-toc-num">04</span> Reusable crates</a></li>
+        <li><a href="#with-ai" class="guide-toc-link"><span class="guide-toc-num">05</span> Working with AI</a></li>
+      </ul>
+    </div>
+
+    <section id="why" class="guide-section">
+      <h2><span class="guide-toc-num">01</span> Why this page exists</h2>
+      <p>
+        Many people build their own tool to read scores or song titles from a game screen, each from scratch. Code is now quick to write with AI, but <strong>finding the right method still takes running into walls yourself.</strong>
+        Plausible first ideas, such as adaptive thresholding, running OCR several times per frame, or tuning a threshold to one failure, often made things worse on real game screens.
+      </p>
+      <p>
+        So instead of growing the app, Overmax now focuses on <strong>leaving its screen-recognition part in a reusable form.</strong> What outlasts the code is the record of what failed and why, and ground-truth data that can check a reader.
+      </p>
+    </section>
+
+    <section id="lessons" class="guide-section">
+      <h2><span class="guide-toc-num">02</span> Lessons from screen recognition</h2>
+      <p>
+        These lessons were pulled from the design decision logs and apply regardless of the game. Each one is written as <strong>first idea → what happened → what worked → generalization</strong>. Below is a selection; see the full document for all of them and their sources.
+      </p>
+
+      <div class="guide-cards-grid" style="margin-top: 16px;">
+        <div class="guide-card">
+          <div class="guide-card-title">🔤 Reading text and digits</div>
+          <ul>
+            <li>Game UI is designed to be read. Borrowing adaptive thresholding from document scanning makes things worse over moving backgrounds.</li>
+            <li>Some grayscale conversions erase colored text (fail or warning states). Always include colored-text samples when choosing one.</li>
+            <li>When a threshold starts bouncing between two failures, the feature is wrong, not the threshold.</li>
+            <li>A bright illustration behind a translucent panel breaks the assumption that the text is the brightest thing.</li>
+          </ul>
+        </div>
+        <div class="guide-card">
+          <div class="guide-card-title">⏱️ Decisions and state</div>
+          <ul>
+            <li>Do not read a frame several times; vote across frames. Solving accuracy along the time axis keeps the cost per frame low.</li>
+            <li>Never merge "unreadable" and "0" into one value. Tie destructive actions such as deleting or overwriting only to values actually read.</li>
+            <li>Key caches on what was seen, not on what it was judged to be, so wrong answers do not spread.</li>
+            <li>Result screens reveal values one by one through animation. Do not finalize an event on the first read.</li>
+          </ul>
+        </div>
+        <div class="guide-card">
+          <div class="guide-card-title">📷 Capture</div>
+          <ul>
+            <li>If offline verification takes a different path from live capture, bugs hide.</li>
+            <li>Capture cost lies in copies and GPU waits, not in the capture call. Gather only the regions you need on the GPU and download those.</li>
+            <li>An HDR screen is not "SDR times a constant". Start from the values the OS reports.</li>
+          </ul>
+        </div>
+        <div class="guide-card">
+          <div class="guide-card-title">🧪 Verification</div>
+          <ul>
+            <li>A boundary set from failures alone moves once normal data is added. Look at both distributions.</li>
+            <li>Saving every moment the reader returned nothing as a "failure" mixes zeros, missing displays and real failures.</li>
+            <li>Before changing a reader, count how many currently correct samples the new method breaks.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="callout callout-tip" style="margin-top: 16px;">
+        <div class="callout-title">📖 Full document</div>
+        <a href="https://github.com/orphera/overmax/blob/main/docs/guides/screen-recognition-lessons.md" target="_blank" rel="noopener noreferrer">Lessons from game screen recognition (GitHub, Korean) ↗</a><br>
+        Most figures come from local samples of a few dozen images. Read them as evidence for a direction, not as general accuracy.
+      </div>
+    </section>
+
+    <section id="groundtruth" class="guide-section">
+      <h2><span class="guide-toc-num">03</span> Ground-truth format and tools</h2>
+      <p>
+        If you confirm a reader fix with a single failing sample, something else quietly breaks. Overmax checks its readers against a fixed set of ground-truth labels, and the label format lives in a game-agnostic crate, <code>overmax-groundtruth</code>.
+      </p>
+      <ul>
+        <li><strong>Images are not distributed.</strong> Labels are JSONL, one sample per line, linked to images by SHA-256. You can share labels and the verification method without publishing screenshots.</li>
+        <li><strong>Readings state what they are.</strong> <code>value</code> (text exactly as shown) / <code>zero</code> / <code>absent</code> (nothing displayed) / <code>illegible</code> (a person cannot read it either). An omitted field means "not labeled" and is skipped.</li>
+        <li><strong>Trap IDs can be attached.</strong> Listing the known traps a sample hits in <code>traps</code> links the lessons to real samples.</li>
+      </ul>
+<pre><code>{"schema":1,"sha256":"…","file":"crops/1783412848282_freestyle_rate.png",
+ "roi":"freestyle_rate","reading":{"state":"value","text":"99.95%"},"traps":["A4"]}</code></pre>
+
+      <h3>What is in the Overmax repository</h3>
+      <ul>
+        <li><strong>Label sets</strong> (<code>test/groundtruth/</code>): reviewed labels for 354 result-screen crops the reader had failed on, and 146 song-select crops. The current reader gets 334/354 and 139/146 right.</li>
+        <li><strong>Verifier</strong> (<code>verify_groundtruth</code>): compares reader output with labels and can draft labels. A draft becomes ground truth only after a person reviews it.</li>
+        <li><strong>Measurement example</strong> (<code>measure_luma</code>): without any reader, counts whether characters separate from the background for each grayscale method, so you see what breaks before you switch.</li>
+      </ul>
+      <p>
+        See the <a href="https://github.com/orphera/overmax/blob/main/rust/overmax_groundtruth/README.md" target="_blank" rel="noopener noreferrer">overmax-groundtruth docs ↗</a> for the format and the <a href="https://github.com/orphera/overmax/blob/main/test/groundtruth/README.md" target="_blank" rel="noopener noreferrer">label set guide ↗</a> for usage (both in Korean).
+      </p>
+    </section>
+
+    <section id="crates" class="guide-section">
+      <h2><span class="guide-toc-num">04</span> Reusable crates</h2>
+      <p>
+        These crates do not depend on DJMAX-specific code and can be used as-is in other game screen readers. They are pulled as git dependencies, not from crates.io.
+      </p>
+<pre><code>[dependencies]
+overmax-groundtruth = { git = "https://github.com/orphera/overmax", package = "overmax-groundtruth" }</code></pre>
+
+      <div class="guide-cards-grid" style="margin-top: 16px;">
+        <div class="guide-card">
+          <div class="guide-card-title">overmax_cv</div>
+          <p>Image hashes (aHash/dHash/pHash), HOG, grid histograms, binarization, bitmask character template matching. Pure Rust with no external dependencies.</p>
+        </div>
+        <div class="guide-card">
+          <div class="guide-card-title">overmax-frame</div>
+          <p>BGRA frame buffers, ROI rectangles and crop views, thumbnail change detection, pixel checksums, window geometry types.</p>
+        </div>
+        <div class="guide-card">
+          <div class="guide-card-title">overmax-capture</div>
+          <p>Game window tracking and low-overhead capture. Windows: DXGI/WGC/GDI with HDR→SDR restoration. Linux: XComposite·MIT-SHM and XDG Portal.</p>
+        </div>
+        <div class="guide-card">
+          <div class="guide-card-title">overmax-groundtruth</div>
+          <p>Ground-truth label format (JSONL + SHA-256), loader, and comparison helpers for reader output.</p>
+        </div>
+      </div>
+      <p style="margin-top: 16px;">
+        APIs and boundaries per crate are in the <a href="https://github.com/orphera/overmax/blob/main/docs/guides/module-contracts.md#6-재사용-가능한-크레이트" target="_blank" rel="noopener noreferrer">module contracts document (Korean) ↗</a>.
+      </p>
+    </section>
+
+    <section id="with-ai" class="guide-section">
+      <h2><span class="guide-toc-num">05</span> Working with AI</h2>
+      <p>If you have an AI build a game screen reader, give it this context before it writes code.</p>
+      <ol>
+        <li>Have it read the <strong>lessons document</strong> first, and check which lessons its proposed method runs into.</li>
+        <li>Have it keep <strong>"unreadable" as a separate state</strong> in the reader's result type.</li>
+        <li>Have it <strong>compare before and after on a ground-truth set</strong> before changing a reader, not fix things one failure at a time.</li>
+      </ol>
+      <div class="callout callout-success" style="margin-top: 16px;">
+        <div class="callout-title">🤝 Build it together</div>
+        Found a trap or counterexample in another game? Let us know in <a href="https://github.com/orphera/overmax/issues" target="_blank" rel="noopener noreferrer">GitHub issues</a>. Lessons get sturdier with more cases.
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-links">
+        <a href="../">Orphera Team</a>
+        <span>•</span>
+        <a href="./">About Overmax</a>
+        <span>•</span>
+        <a href="guide.html">User Guide</a>
+        <span>•</span>
+        <a href="https://github.com/orphera/overmax" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <span>•</span>
+        <a href="https://v-archive.net" target="_blank" rel="noopener noreferrer">V-Archive</a>
+      </div>
+      <div class="footer-lang">
+        <span class="footer-lang-label">🌐 Language:</span>
+        <a href="../../overmax/dev.html">한국어</a>
+        <span>•</span>
+        <span class="active">English</span>
+        <span>•</span>
+        <a href="../../ja/overmax/dev.html">日本語</a>
+      </div>
+      <p>
+        Overmax is an open-source fan tool created by orphera. DJMAX RESPECT V is a trademark of NEOWIZ.
+      </p>
+    </div>
+  </footer>
+
+  <script>
+    document.addEventListener('click', (e) => {
+      if (!e.target.closest('.lang-dropdown')) {
+        document.querySelectorAll('.lang-dropdown[open]').forEach(d => d.removeAttribute('open'));
+      }
+    });
+  </script>
+</body>
+</html>

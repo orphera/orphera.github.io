@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-RC3RG31MF3"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+
+    gtag('config', 'G-RC3RG31MF3');
+  </script>
+
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Overmax 開発者向け - ゲーム画面認識の教訓と正解データ</title>
+  
+  <meta name="description" content="ゲーム画面の認識ツールを作る人のための、Overmaxの教訓・正解ラベル形式・再利用クレートの案内です。">
+  <meta name="theme-color" content="#0d1117">
+  <link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+
+  <!-- Open Graph / Discord / SNS -->
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Orphera / Overmax">
+  <meta property="og:url" content="https://orphera.github.io/ja/overmax/dev.html">
+  <meta property="og:title" content="Overmax 開発者向け - ゲーム画面認識の教訓と正解データ">
+  <meta property="og:description" content="ゲーム画面の認識ツールを作る人のための、Overmaxの教訓・正解ラベル形式・再利用クレートの案内です。">
+  <meta property="og:image" content="https://orphera.github.io/overmax/assets/images/overmax-icon.png">
+  <meta property="og:image:width" content="512">
+  <meta property="og:image:height" content="512">
+  
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Overmax 開発者向け - ゲーム画面認識の教訓と正解データ">
+  <meta name="twitter:description" content="ゲーム画面の認識ツールを作る人のための、Overmaxの教訓・正解ラベル形式・再利用クレートの案内です。">
+  <meta name="twitter:image" content="https://orphera.github.io/overmax/assets/images/overmax-icon.png">
+
+  <!-- Alternate Language Links / SEO -->
+  <link rel="canonical" href="https://orphera.github.io/ja/overmax/dev.html">
+  <link rel="alternate" hreflang="ko" href="https://orphera.github.io/overmax/dev.html">
+  <link rel="alternate" hreflang="en" href="https://orphera.github.io/en/overmax/dev.html">
+  <link rel="alternate" hreflang="ja" href="https://orphera.github.io/ja/overmax/dev.html">
+  <link rel="alternate" hreflang="x-default" href="https://orphera.github.io/overmax/dev.html">
+
+  <!-- Pretendard Font -->
+  <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+  <link rel="stylesheet" href="../../styles.css">
+</head>
+<body>
+
+  <!-- Header -->
+  <header class="header">
+    <div class="container header-inner">
+      <div class="header-brand">
+        <a href="../" class="header-back">
+          ← Orphera
+        </a>
+        <span class="header-divider">|</span>
+        <a href="./" class="logo">
+          <span>Overmax</span>
+        </a>
+      </div>
+
+      <nav class="nav">
+        <a href="./" class="nav-link">紹介</a>
+        <a href="guide.html" class="nav-link nav-link-desktop">利用ガイド</a>
+        <a href="#lessons" class="nav-link nav-link-desktop">教訓</a>
+        <a href="#groundtruth" class="nav-link nav-link-desktop">正解データ</a>
+        <a href="#crates" class="nav-link nav-link-tablet">クレート</a>
+        <a href="./#download" class="btn btn-primary btn-download-desktop" style="padding: 5px 12px; font-size: 0.82rem; white-space: nowrap;">
+          ダウンロード
+        </a>
+        <details class="lang-dropdown" aria-label="Language selector">
+          <summary class="lang-dropdown-btn" title="Language">
+            <span class="lang-globe">🌐</span>
+            <span class="lang-caret">▾</span>
+          </summary>
+          <div class="lang-dropdown-menu">
+            <a href="../../overmax/dev.html" class="lang-dropdown-item">
+              <span class="lang-flag">🇰🇷</span>
+              <span class="lang-name">한국어</span>
+            </a>
+            <a href="../../en/overmax/dev.html" class="lang-dropdown-item">
+              <span class="lang-flag">🇺🇸</span>
+              <span class="lang-name">English</span>
+            </a>
+            <a href="./dev.html" class="lang-dropdown-item active" aria-current="page">
+              <span class="lang-flag">🇯🇵</span>
+              <span class="lang-name">日本語</span>
+              <span class="lang-check">✓</span>
+            </a>
+          </div>
+        </details>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container" style="padding-top: 30px; padding-bottom: 60px;">
+
+    <div class="guide-header">
+      <div style="display: flex; align-items: center; gap: 8px; margin-bottom: 12px; flex-wrap: wrap;">
+        <span class="badge badge-rust">開発者向け</span>
+        <span class="badge" style="color: var(--accent-blue); border-color: rgba(88, 166, 255, 0.4);">Rust · オープンソース</span>
+      </div>
+      <h1 class="guide-title">ゲーム画面の認識ツールを作るなら</h1>
+      <p class="guide-desc">
+        OvermaxがDJMAX RESPECT Vの画面を読み取る中でぶつかった落とし穴、認識器を検証するための正解データ形式、他のプロジェクトでそのまま使えるクレートをまとめました。
+        AIで実装する場合も自分で実装する場合も、同じ行き止まりを繰り返さないための資料です。
+      </p>
+    </div>
+
+    <div class="guide-toc">
+      <div class="guide-toc-title">目次</div>
+      <ul class="guide-toc-list">
+        <li><a href="#why" class="guide-toc-link"><span class="guide-toc-num">01</span> このページについて</a></li>
+        <li><a href="#lessons" class="guide-toc-link"><span class="guide-toc-num">02</span> 画面認識で学んだこと</a></li>
+        <li><a href="#groundtruth" class="guide-toc-link"><span class="guide-toc-num">03</span> 正解データの形式とツール</a></li>
+        <li><a href="#crates" class="guide-toc-link"><span class="guide-toc-num">04</span> 再利用できるクレート</a></li>
+        <li><a href="#with-ai" class="guide-toc-link"><span class="guide-toc-num">05</span> AIと一緒に使う</a></li>
+      </ul>
+    </div>
+
+    <section id="why" class="guide-section">
+      <h2><span class="guide-toc-num">01</span> このページについて</h2>
+      <p>
+        ゲーム画面からスコアや曲名を読み取るツールは、多くの人がそれぞれゼロから作っています。今やコードはAIですぐに書けますが、<strong>どの方法が正しいかは、今も実際にぶつかってみないと分かりません。</strong>
+        適応的二値化、1フレームで何度もOCRを回す、1件の失敗に合わせてしきい値を調整する、といったもっともらしい最初のアイデアが、実際のゲーム画面ではかえって悪化することがよくありました。
+      </p>
+      <p>
+        そこでOvermaxはアプリを大きくする代わりに、<strong>画面認識の部分を再利用できる形で残すこと</strong>に注力しています。コードより長く残るのは「何がなぜうまくいかなかったか」の記録と、認識器を検証できる正解データだと考えています。
+      </p>
+    </section>
+
+    <section id="lessons" class="guide-section">
+      <h2><span class="guide-toc-num">02</span> 画面認識で学んだこと</h2>
+      <p>
+        設計判断の記録から、ゲームの種類に関係なく通用する教訓を抜き出しました。各教訓は<strong>最初の案 → 実際に起きたこと → 効果があった方法 → 一般化</strong>の順に書かれています。以下は一部です。全体と根拠は原文をご覧ください。
+      </p>
+
+      <div class="guide-cards-grid" style="margin-top: 16px;">
+        <div class="guide-card">
+          <div class="guide-card-title">🔤 文字と数字の読み取り</div>
+          <ul>
+            <li>ゲームUIは読まれるようにデザインされた画面です。文書スキャン用の適応的二値化を持ち込むと、動く背景ではかえって悪化します。</li>
+            <li>グレースケール変換の方法によっては、色付きの文字（失敗・警告表示）が消えます。方法を選ぶときは必ず色文字のサンプルを含めてください。</li>
+            <li>しきい値が2つの失敗の間を行き来し始めたら、間違っているのはしきい値ではなく特徴量です。</li>
+            <li>半透明パネルの奥に明るいイラストが透けると、「文字が一番明るい」という前提が崩れます。</li>
+          </ul>
+        </div>
+        <div class="guide-card">
+          <div class="guide-card-title">⏱️ 判定と状態</div>
+          <ul>
+            <li>1フレームで何度も読まず、複数フレームで多数決を取ります。精度の問題を時間軸で解けば、フレームあたりの負荷は増えません。</li>
+            <li>「読めない」と「0」を同じ値にまとめないでください。削除・上書きのような操作は、実際に読めた値にだけ結び付けます。</li>
+            <li>キャッシュのキーは「何と判断したか」ではなく「何を見たか」にすると、誤答が広がりません。</li>
+            <li>リザルト画面はアニメーションで順番に表示されます。最初の読み取りでイベントを確定しないでください。</li>
+          </ul>
+        </div>
+        <div class="guide-card">
+          <div class="guide-card-title">📷 キャプチャ</div>
+          <ul>
+            <li>オフライン検証が実際のキャプチャと別の経路を通ると、バグが隠れます。</li>
+            <li>キャプチャのコストは呼び出しそのものより、コピーとGPU待ちにあります。必要な領域だけをGPU上で集めてから取り出してください。</li>
+            <li>HDR画面は「SDR × 定数」ではありません。OSが報告する値から始めてください。</li>
+          </ul>
+        </div>
+        <div class="guide-card">
+          <div class="guide-card-title">🧪 検証方法</div>
+          <ul>
+            <li>失敗だけを集めたセットで決めた境界値は、正常データを加えると動きます。両方の分布を見てください。</li>
+            <li>認識器が値を返さなかった瞬間をすべて「失敗」として保存すると、0・表示なし・本当の失敗が混ざります。</li>
+            <li>認識器を直す前に、その方法が今正解しているサンプルをいくつ壊すかを先に数えてください。</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="callout callout-tip" style="margin-top: 16px;">
+        <div class="callout-title">📖 原文</div>
+        <a href="https://github.com/orphera/overmax/blob/main/docs/guides/screen-recognition-lessons.md" target="_blank" rel="noopener noreferrer">ゲーム画面認識で学んだこと（GitHub・韓国語） ↗</a><br>
+        数値の多くは数十枚規模のローカルサンプルから得たものです。方向性の根拠として読み、一般的な精度とは受け取らないでください。
+      </div>
+    </section>
+
+    <section id="groundtruth" class="guide-section">
+      <h2><span class="guide-toc-num">03</span> 正解データの形式とツール</h2>
+      <p>
+        認識器の修正を失敗1件だけで確認すると、別の箇所が静かに壊れます。Overmaxは認識器を固定の正解ラベルと照合して検証しており、そのラベル形式をゲームに依存しないクレート <code>overmax-groundtruth</code> に切り出しました。
+      </p>
+      <ul>
+        <li><strong>画像は配布しません。</strong>ラベルはJSONLの1行に1サンプルで、画像とはSHA-256で結び付きます。スクリーンショットを公開せずに、ラベルと検証方法を共有できます。</li>
+        <li><strong>読み取り値は状態を明示します。</strong><code>value</code>（画面に見える文字そのまま）/ <code>zero</code> / <code>absent</code>（表示なし）/ <code>illegible</code>（人が見ても読めない）。フィールドを省略すると「ラベルなし」として検証から外れます。</li>
+        <li><strong>落とし穴IDを付けられます。</strong>サンプルが該当する既知の落とし穴を <code>traps</code> に書いておくと、教訓と実際のサンプルがつながります。</li>
+      </ul>
+<pre><code>{"schema":1,"sha256":"…","file":"crops/1783412848282_freestyle_rate.png",
+ "roi":"freestyle_rate","reading":{"state":"value","text":"99.95%"},"traps":["A4"]}</code></pre>
+
+      <h3>Overmaxリポジトリにあるもの</h3>
+      <ul>
+        <li><strong>正解ラベルセット</strong>（<code>test/groundtruth/</code>）：認識に失敗したリザルト画面のクロップ354枚と、選曲画面のクロップ146枚のレビュー済みラベル。現在の認識器はそれぞれ334/354、139/146を正解します。</li>
+        <li><strong>検証ツール</strong>（<code>verify_groundtruth</code>）：認識器の出力とラベルを照合し、ラベルの下書きも作ります。下書きは人がレビューして初めて正解になります。</li>
+        <li><strong>計測サンプル</strong>（<code>measure_luma</code>）：認識器を使わず、グレースケール方式ごとに文字が背景から分離できるかを数えます。方法を変える前に何が壊れるかを確認できます。</li>
+      </ul>
+      <p>
+        形式の詳細は <a href="https://github.com/orphera/overmax/blob/main/rust/overmax_groundtruth/README.md" target="_blank" rel="noopener noreferrer">overmax-groundtruth のドキュメント ↗</a>、使い方は <a href="https://github.com/orphera/overmax/blob/main/test/groundtruth/README.md" target="_blank" rel="noopener noreferrer">正解ラベルの案内 ↗</a> をご覧ください（いずれも韓国語）。
+      </p>
+    </section>
+
+    <section id="crates" class="guide-section">
+      <h2><span class="guide-toc-num">04</span> 再利用できるクレート</h2>
+      <p>
+        以下のクレートはDJMAX固有のコードに依存せず、他のゲーム画面認識ツールでそのまま使えます。crates.ioではなくgit依存で取り込みます。
+      </p>
+<pre><code>[dependencies]
+overmax-groundtruth = { git = "https://github.com/orphera/overmax", package = "overmax-groundtruth" }</code></pre>
+
+      <div class="guide-cards-grid" style="margin-top: 16px;">
+        <div class="guide-card">
+          <div class="guide-card-title">overmax_cv</div>
+          <p>画像ハッシュ（aHash/dHash/pHash）、HOG、グリッドヒストグラム、二値化、ビットマスク文字テンプレートマッチング。外部依存のない純粋なRustです。</p>
+        </div>
+        <div class="guide-card">
+          <div class="guide-card-title">overmax-frame</div>
+          <p>BGRAフレームバッファ、ROI矩形とクロップビュー、サムネイルの変化検出、ピクセルチェックサム、ウィンドウ形状の型。</p>
+        </div>
+        <div class="guide-card">
+          <div class="guide-card-title">overmax-capture</div>
+          <p>ゲームウィンドウの追跡と低負荷の画面キャプチャ。WindowsはDXGI/WGC/GDIとHDR→SDR復元、LinuxはXComposite·MIT-SHMとXDG Portalに対応します。</p>
+        </div>
+        <div class="guide-card">
+          <div class="guide-card-title">overmax-groundtruth</div>
+          <p>正解ラベル形式（JSONL + SHA-256）とローダー、認識結果の比較関数。</p>
+        </div>
+      </div>
+      <p style="margin-top: 16px;">
+        クレートごとのAPIと境界は <a href="https://github.com/orphera/overmax/blob/main/docs/guides/module-contracts.md#6-재사용-가능한-크레이트" target="_blank" rel="noopener noreferrer">モジュール契約ドキュメント（韓国語） ↗</a> にあります。
+      </p>
+    </section>
+
+    <section id="with-ai" class="guide-section">
+      <h2><span class="guide-toc-num">05</span> AIと一緒に使う</h2>
+      <p>AIにゲーム画面の認識ツールを作らせるなら、コードを書かせる前に次の文脈を渡してみてください。</p>
+      <ol>
+        <li>まず<strong>教訓ドキュメント</strong>を読ませ、提案された方法がどの教訓とぶつかるかを確認させます。</li>
+        <li>認識結果の型に<strong>「読めない」を独立した状態</strong>として持たせます。</li>
+        <li>認識器を変える前に<strong>正解ラベルセットで変更前後を比較</strong>させます。失敗1件だけを見て直させないでください。</li>
+      </ol>
+      <div class="callout callout-success" style="margin-top: 16px;">
+        <div class="callout-title">🤝 一緒に作りましょう</div>
+        他のゲームでの落とし穴や反例を見つけたら、<a href="https://github.com/orphera/overmax/issues" target="_blank" rel="noopener noreferrer">GitHub issue</a>で教えてください。教訓は事例が多いほど確かなものになります。
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-links">
+        <a href="../">Orphera Team</a>
+        <span>•</span>
+        <a href="./">Overmax紹介</a>
+        <span>•</span>
+        <a href="guide.html">利用ガイド</a>
+        <span>•</span>
+        <a href="https://github.com/orphera/overmax" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <span>•</span>
+        <a href="https://v-archive.net" target="_blank" rel="noopener noreferrer">V-Archive</a>
+      </div>
+      <div class="footer-lang">
+        <span class="footer-lang-label">🌐 Language:</span>
+        <a href="../../overmax/dev.html">한국어</a>
+        <span>•</span>
+        <a href="../../en/overmax/dev.html">English</a>
+        <span>•</span>
+        <span class="active">日本語</span>
+      </div>
+      <p>
+        Overmax is an open-source fan tool created by orphera. DJMAX RESPECT V is a trademark of NEOWIZ.
+      </p>
+    </div>
+  </footer>
+
+  <script>
+    document.addEventListener('click', (e) => {
+      if (!e.target.closest('.lang-dropdown')) {
+        document.querySelectorAll('.lang-dropdown[open]').forEach(d => d.removeAttribute('open'));
+      }
+    });
+  </script>
+</body>
+</html>
