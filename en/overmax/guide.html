@@ -101,7 +101,7 @@
     <div class="guide-header">
       <div style="display: flex; align-items: center; gap: 8px; margin-bottom: 12px; flex-wrap: wrap;">
         <span class="badge badge-rust">Official User Guide</span>
-        <span class="badge" style="color: var(--accent-blue); border-color: rgba(88, 166, 255, 0.4);">Based on Overmax v0.4.0</span>
+        <span class="badge" style="color: var(--accent-blue); border-color: rgba(88, 166, 255, 0.4);">Based on Overmax v0.4.3</span>
       </div>
       <h1 class="guide-title">Overmax User Guide</h1>
       <p class="guide-desc">
@@ -195,10 +195,9 @@
         Set the in-game display mode in <strong>[OPTION] → [GRAPHICS] → Display Mode to "Borderless"</strong>. This ensures the overlay sits properly on top of the game without being blocked.
       </div>
 
-      <div class="callout callout-warning" style="margin-top: 16px;">
-        <div class="callout-title">⚠️ Windows HDR is Currently Unsupported</div>
-        When Windows <strong>HDR (High Dynamic Range) is enabled, color tone shifting causes screen pattern and song recognition to fail.</strong><br>
-        Please <strong>turn off HDR (run in SDR mode)</strong> in Windows Display Settings while using Overmax.
+      <div class="callout callout-tip" style="margin-top: 16px;">
+        <div class="callout-title">💡 Windows HDR (Beta)</div>
+        Since v0.4.1, Overmax <strong>automatically detects Windows HDR (High Dynamic Range) displays and recognizes the screen</strong>. Support is still in beta: if song recognition is unstable under HDR, <strong>turn off HDR (run in SDR mode)</strong> in Windows Display Settings.
       </div>
 
       <div class="guide-card" style="margin-top: 16px;">
@@ -460,7 +459,7 @@
         <div class="faq-q">Q. Screen recognition is not working at all.</div>
         <div class="faq-a">
           Make sure DJMAX RESPECT V is running and that the display mode is set to "Borderless" or "Windowed".<br>
-          Additionally, <strong>if Windows HDR is enabled</strong>, color tone distortion prevents screen recognition from functioning; please turn off HDR in Windows Display Settings.
+          Windows HDR support is in beta; if recognition is unstable, turn off HDR and try again. If the problem persists, use <strong>Settings → Advanced → Export Diagnostics</strong> and attach the zip file to a GitHub issue. It helps a lot in finding the cause.
           Also verify that Overmax has standard user permissions and is not being blocked by conflicting graphics overlay software.
         </div>
       </div>
