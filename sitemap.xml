@@ -15,9 +15,15 @@
   </url>
   <url>
     <loc>https://orphera.github.io/overmax/guide.html</loc>
-    <lastmod>2026-09-08</lastmod>
+    <lastmod>2026-12-06</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://orphera.github.io/overmax/dev.html</loc>
+    <lastmod>2026-12-06</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
   </url>
 
   <!-- English -->
@@ -35,9 +41,15 @@
   </url>
   <url>
     <loc>https://orphera.github.io/en/overmax/guide.html</loc>
-    <lastmod>2026-09-08</lastmod>
+    <lastmod>2026-12-06</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://orphera.github.io/en/overmax/dev.html</loc>
+    <lastmod>2026-12-06</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
   </url>
 
   <!-- Japanese -->
@@ -55,9 +67,15 @@
   </url>
   <url>
     <loc>https://orphera.github.io/ja/overmax/guide.html</loc>
-    <lastmod>2026-09-08</lastmod>
+    <lastmod>2026-12-06</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://orphera.github.io/ja/overmax/dev.html</loc>
+    <lastmod>2026-12-06</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
   </url>
 
   <!-- ShadowMAX Project -->
